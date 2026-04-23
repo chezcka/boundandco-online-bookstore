@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<nav th:fragment="navbar" class="navbar">
+
+    <a href="/catalog" class="navbar-brand">
+        Bound &amp; Co.<sup>&#8482;</sup>
+    </a>
+
+    <div class="navbar-divider"></div>
+
+    <ul class="navbar-nav">
+        <li><a href="/catalog">Catalog</a></li>
+        <li sec:authorize="isAuthenticated()">
+            <a href="/orders">My Orders</a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a href="/admin/dashboard" style="color:#A8D5BA;">Admin Panel</a>
+        </li>
+    </ul>
+
+    <div class="navbar-actions">
+
+        <a th:if="${#authorization.expression('!isAuthenticated()')}"
+           href="/auth/login">Sign In</a>
+
+        <form th:if="${#authorization.expression('isAuthenticated()')}"
+              th:action="@{/auth/logout}" method="post" style="margin:0;">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit">Sign Out</button>
+        </form>
+
+        <a href="/cart" class="cart-btn">
+            <span class="cart-btn-label">Cart</span>
+            <span class="cart-badge" th:text="${session.cart != null ? session.cart.size() : 0}">0</span>
+        </a>
+
+    </div>
+</nav>
+
+</body>
+</html>

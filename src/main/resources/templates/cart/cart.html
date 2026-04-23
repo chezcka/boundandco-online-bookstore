@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Your Cart &mdash; Bound &amp; Co.</title>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/base.css}"/>
+    <link rel="stylesheet" th:href="@{/css/cart.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <div class="container">
+        <div class="cart-layout">
+
+            <!-- ── Cart Items ─────────────────────────────── -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Your Cart</h2>
+                    <span style="font-size:0.78rem; color:#888880;"
+                          th:text="${totalItems} + ' item' + (${totalItems} != 1 ? 's' : '')">
+                    </span>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${#lists.isEmpty(cartItems)}" class="empty-state">
+                    <p>Your cart is empty.</p>
+                    <a href="/catalog" class="btn btn-primary">Browse Collection</a>
+                </div>
+
+                <!-- Items -->
+                <div th:each="item : ${cartItems}" class="cart-item">
+
+                    <!-- Cover: URL image or color fallback -->
+                    <div th:if="${item.hasCoverImage()}" class="cover-mini cover-mini-img">
+                        <img th:src="${item.coverImageUrl}"
+                             th:alt="${item.title}"
+                             onerror="this.closest('.cover-mini').classList.remove('cover-mini-img');
+                                      this.remove();"/>
+                    </div>
+                    <div th:if="${!item.hasCoverImage()}"
+                         class="cover-mini"
+                         th:style="'background:' + ${item.coverColor}">
+                        <span th:style="'color:' + ${item.coverAccent}"
+                              th:text="${item.title}"></span>
+                    </div>
+
+                    <!-- Info + qty -->
+                    <div class="cart-item-info">
+                        <div class="cart-item-title"  th:text="${item.title}"></div>
+                        <div class="cart-item-author" th:text="${item.author}"></div>
+
+                        <div class="qty-control">
+                            <form th:action="@{/cart/update/{id}(id=${item.bookId})}"
+                                  method="post" style="display:inline;">
+                                <input type="hidden" th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}"/>
+                                <input type="hidden" name="quantity"
+                                       th:value="${item.quantity - 1}"/>
+                                <button type="submit" class="qty-btn">&#8722;</button>
+                            </form>
+
+                            <span class="qty-num" th:text="${item.quantity}"></span>
+
+                            <form th:action="@{/cart/update/{id}(id=${item.bookId})}"
+                                  method="post" style="display:inline;">
+                                <input type="hidden" th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}"/>
+                                <input type="hidden" name="quantity"
+                                       th:value="${item.quantity + 1}"/>
+                                <button type="submit" class="qty-btn">&#43;</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Price + remove -->
+                    <div class="cart-item-right">
+                        <span class="cart-item-price"
+                              th:text="'&#8369;' + ${item.subtotal}"></span>
+                        <form th:action="@{/cart/remove/{id}(id=${item.bookId})}"
+                              method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}"/>
+                            <button type="submit" class="remove-btn"
+                                    title="Remove">&#10005;</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── Order Summary ──────────────────────────── -->
+            <aside class="order-summary">
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span th:text="'&#8369;' + ${subtotal}"></span>
+                </div>
+                <div class="summary-row free">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row">
+                    <span>VAT (12%)</span>
+                    <span th:text="'&#8369;' + ${vat}"></span>
+                </div>
+
+                <hr class="summary-divider"/>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span th:text="'&#8369;' + ${total}"></span>
+                </div>
+
+                <form th:if="${!#lists.isEmpty(cartItems)}"
+                      th:action="@{/orders/checkout}" method="post"
+                      style="margin-top:1rem;">
+                    <input type="hidden" th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}"/>
+                    <button type="submit" class="btn btn-primary btn-full btn-lg">
+                        Proceed to Checkout
+                    </button>
+                </form>
+
+                <div class="promo-row">
+                    <input type="text" placeholder="Promo code"/>
+                    <button type="button">Apply</button>
+                </div>
+
+                <div style="margin-top:1.2rem; text-align:center;">
+                    <a href="/catalog" style="font-size:0.75rem; color:#888880;">
+                        &#8592; Continue Shopping
+                    </a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

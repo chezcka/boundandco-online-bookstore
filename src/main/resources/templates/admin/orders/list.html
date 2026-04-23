@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Orders — Admin — Bound &amp; Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+  <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="page">
+  <div th:replace="~{fragments/layout :: adminSidebar}"></div>
+  <div class="main">
+    <h1 class="page-title">All Orders</h1>
+
+    <!-- Status filter chips -->
+    <div class="filter-row">
+      <a href="/admin/orders"
+         th:classappend="${selectedStatus == 'ALL'} ? ' active'"
+         class="filter-chip">All</a>
+      <a th:each="s : ${statuses}"
+         th:href="@{/admin/orders(status=${s.name()})}"
+         th:text="${s.name()}"
+         th:classappend="${selectedStatus == s.name()} ? ' active'"
+         class="filter-chip"></a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-ok" th:text="${successMessage}"></div>
+
+    <div class="card">
+      <table>
+        <thead>
+        <tr><th>Order #</th><th>Customer</th><th>Email</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+          <td style="font-weight:500;" th:text="${order.orderNumber}"></td>
+          <td th:text="${order.user.fullName}"></td>
+          <td style="font-size:.78rem;color:#888880;" th:text="${order.user.email}"></td>
+          <td th:text="${#temporals.format(order.createdAt,'MMM dd, yyyy')}"></td>
+          <td th:text="${order.items.size()}"></td>
+          <td th:text="'₱' + ${order.totalAmount}"></td>
+          <td>
+              <span class="badge"
+                    th:text="${order.status}"
+                    th:classappend="${order.status.name() == 'PROCESSING'} ? 'badge-processing' : (${order.status.name() == 'SHIPPED'} ? 'badge-shipped' : (${order.status.name() == 'DELIVERED'} ? 'badge-delivered' : 'badge-cancelled'))">
+              </span>
+          </td>
+          <td><a th:href="@{/admin/orders/{id}(id=${order.id})}" class="btn btn-outline btn-sm">View / Edit</a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${isEdit} ? 'Edit Book' : 'Add Book' + ' — Admin — Bound & Co.'">Book Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="page">
+    <div th:replace="~{fragments/layout :: adminSidebar}"></div>
+    <div class="main" style="max-width:700px;">
+        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem;">
+            <a href="/admin/books" style="color:#888880;font-size:.8rem;">← All Books</a>
+            <span style="color:#DDD4C0;">/</span>
+            <h1 class="page-title" style="margin-bottom:0;" th:text="${isEdit} ? 'Edit Book' : 'Add New Book'"></h1>
+        </div>
+
+        <div class="card card-body">
+            <form th:action="${isEdit} ? @{/admin/books/{id}/edit(id=${bookId})} : @{/admin/books/new}"
+                  method="post" th:object="${bookForm}" enctype="multipart/form-data">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="form-grid">
+                    <div class="fg">
+                        <label>Title *</label>
+                        <input type="text" th:field="*{title}" placeholder="Book title"/>
+                        <span style="color:#DC2626;font-size:.72rem;" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                    </div>
+                    <div class="fg">
+                        <label>Author *</label>
+                        <input type="text" th:field="*{author}" placeholder="Author name"/>
+                        <span style="color:#DC2626;font-size:.72rem;" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span>
+                    </div>
+                </div>
+
+                <div class="fg">
+                    <label>Description</label>
+                    <textarea th:field="*{description}" placeholder="Short description of the book…"></textarea>
+                </div>
+
+                <div class="form-grid">
+                    <div class="fg">
+                        <label>Price (₱) *</label>
+                        <input type="number" th:field="*{price}" step="0.01" min="0" placeholder="e.g. 499.00"/>
+                        <span style="color:#DC2626;font-size:.72rem;" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+                    </div>
+                    <div class="fg">
+                        <label>Category *</label>
+                        <select th:field="*{category}">
+                            <option value="">-- Select --</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Self-Help">Self-Help</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Science Fiction">Science Fiction</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Children">Children</option>
+                            <option value="Young Adult">Young Adult</option>
+                            <option value="Philosophy">Philosophy</option>
+                            <option value="Business">Business</option>
+                            <option value="Psychology">Psychology</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Art">Art</option>
+                            <option value="Poetry">Poetry</option>
+                        </select>
+                        <span style="color:#DC2626;font-size:.72rem;" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="fg">
+                        <label>Stock Quantity</label>
+                        <input type="number" th:field="*{stockQuantity}" min="0" placeholder="0"/>
+                    </div>
+                    <div class="fg">
+                        <label>Rating
+                            <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);font-size:.68rem;">
+                (0.0 – 5.0, increments of 0.5)
+              </span>
+                        </label>
+                        <input type="number" th:field="*{rating}"
+                               min="0" max="5" step="0.01" placeholder="e.g. 4.25"/>
+                    </div>
+                </div>
+
+
+                <!-- ── Cover Image URL ──────────────────────────────── -->
+                <div class="fg">
+                    <label>Cover Image URL
+                        <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);font-size:.68rem;">
+              (optional — paste a direct image link)
+            </span>
+                    </label>
+                    <input type="url" th:field="*{coverImageUrl}"
+                           placeholder="https://example.com/book-cover.jpg"/>
+                    <p style="font-size:.72rem;color:var(--ink-muted);margin-top:5px;">
+                        Leave blank to use the color cover below instead.
+                    </p>
+
+                    <!-- Live preview -->
+                    <div id="coverPreviewWrap"
+                         style="margin-top:10px;display:none;align-items:center;gap:12px;">
+                        <img id="coverPreview"
+                             style="width:60px;height:78px;object-fit:cover;border-radius:4px;border:1px solid var(--border);"/>
+                        <span style="font-size:.75rem;color:var(--ink-muted);">Preview</span>
+                    </div>
+                </div>
+
+                <div class="color-row">
+                    <div class="fg">
+                        <label>Cover Background Color</label>
+                        <input type="color" th:field="*{coverColor}" style="height:42px;cursor:pointer;"/>
+                    </div>
+                    <div class="fg">
+                        <label>Cover Accent / Text Color</label>
+                        <input type="color" th:field="*{coverAccent}" style="height:42px;cursor:pointer;"/>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:1rem;margin-top:.5rem;">
+                    <button type="submit" class="btn btn-primary" th:text="${isEdit} ? 'Save Changes' : 'Add Book'">Submit</button>
+                    <a href="/admin/books" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    // Live preview of cover image URL
+    const urlInput = document.querySelector('input[name="coverImageUrl"]');
+    const previewWrap = document.getElementById('coverPreviewWrap');
+    const previewImg  = document.getElementById('coverPreview');
+
+    function updatePreview() {
+      const url = urlInput ? urlInput.value.trim() : '';
+      if (url) {
+        previewImg.src         = url;
+        previewWrap.style.display = 'flex';
+        previewImg.onerror     = () => { previewWrap.style.display = 'none'; };
+      } else {
+        previewWrap.style.display = 'none';
+      }
+    }
+
+    if (urlInput) {
+      urlInput.addEventListener('input', updatePreview);
+      updatePreview(); // show on page load if editing
+    }
+</script>
+<!-- coverPreviewScript -->
+</body>
+</html>

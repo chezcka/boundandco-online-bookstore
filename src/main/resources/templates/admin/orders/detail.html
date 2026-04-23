@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Order Detail — Admin — Bound &amp; Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="page">
+    <div th:replace="~{fragments/layout :: adminSidebar}"></div>
+    <div class="main" style="max-width:780px;">
+
+        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem;">
+            <a href="/admin/orders" style="color:#888880;font-size:.8rem;">← All Orders</a>
+            <span style="color:#DDD4C0;">/</span>
+            <h1 class="page-title" style="margin-bottom:0;" th:text="${order.orderNumber}"></h1>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-ok" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-err" th:text="${errorMessage}"></div>
+
+        <!-- Order meta -->
+        <div class="section-card" style="margin-bottom:1.2rem;">
+            <div class="section-card-head"><h3>Order Information</h3></div>
+            <div class="section-card-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+                <div>
+                    <p style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#888880;margin-bottom:3px;">Customer</p>
+                    <p style="font-weight:500;" th:text="${order.user.fullName}"></p>
+                    <p style="font-size:.78rem;color:#888880;" th:text="${order.user.email}"></p>
+                </div>
+                <div>
+                    <p style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#888880;margin-bottom:3px;">Order Date</p>
+                    <p style="font-weight:500;" th:text="${#temporals.format(order.createdAt,'MMM dd, yyyy HH:mm')}"></p>
+                </div>
+                <div>
+                    <p style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#888880;margin-bottom:3px;">Total Amount</p>
+                    <p style="font-weight:500;font-size:1.1rem;color:#1B4332;" th:text="'₱' + ${order.totalAmount}"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Items -->
+        <div class="section-card" style="margin-bottom:1.2rem;">
+            <div class="section-card-head"><h3>Order Items</h3></div>
+            <table>
+                <thead><tr><th>Cover</th><th>Book</th><th>Author</th><th>Unit Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+                <tbody>
+                <tr th:each="item : ${order.items}">
+                    <td>
+                        <div class="cover-preview" th:style="'background:' + ${item.book.coverColor}">
+                            <span th:style="'color:' + ${item.book.coverAccent}" th:text="${item.book.title}"></span>
+                        </div>
+                    </td>
+                    <td style="font-family:'Cormorant Garamond',serif;font-weight:500;" th:text="${item.book.title}"></td>
+                    <td th:text="${item.book.author}"></td>
+                    <td th:text="'₱' + ${item.unitPrice}"></td>
+                    <td th:text="${item.quantity}"></td>
+                    <td style="font-weight:500;color:#1B4332;" th:text="'₱' + ${item.subtotal}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Status update -->
+        <div class="section-card">
+            <div class="section-card-head"><h3>Update Order Status</h3></div>
+            <div class="section-card-body">
+                <p style="font-size:.82rem;color:#888880;margin-bottom:1rem;">
+                    Current status:
+                    <span class="badge"
+                          th:text="${order.status}"
+                          th:classappend="${order.status.name() == 'PROCESSING'} ? 'badge-processing' : (${order.status.name() == 'SHIPPED'} ? 'badge-shipped' : (${order.status.name() == 'DELIVERED'} ? 'badge-delivered' : 'badge-cancelled'))">
+          </span>
+                </p>
+                <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post" style="display:flex;gap:1rem;align-items:flex-end;">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <div class="fg" style="margin-bottom:0;flex:1;">
+                        <label>Change Status To</label>
+                        <select name="status">
+                            <option th:each="s : ${statuses}"
+                                    th:value="${s.name()}"
+                                    th:text="${s.name()}"
+                                    th:selected="${s == order.status}">
+                            </option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

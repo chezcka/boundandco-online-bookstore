@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Books — Admin — Bound &amp; Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        .toast {
+            position: fixed; bottom: 1.8rem; right: 1.8rem;
+            padding: 12px 18px; border-radius: 6px;
+            font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 500;
+            z-index: 999; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            animation: toastIn 0.25s ease, toastOut 0.4s ease 3.6s forwards;
+        }
+        .toast-error   { background:#FEE2E2; color:#991B1B; border-left:4px solid #DC2626; }
+        .toast-success { background:#D1FAE5; color:#065F46; border-left:4px solid #10B981; }
+        @keyframes toastIn  { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes toastOut { from{opacity:1} to{opacity:0;pointer-events:none} }
+
+        .actions-cell { display:flex; gap:6px; align-items:center; }
+
+        .icon-btn {
+            width: 32px; height: 32px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s;
+            text-decoration: none;
+            color: var(--ink-mid);
+            padding: 0;
+            position: relative;
+        }
+
+        .icon-btn svg { width: 15px; height: 15px; stroke-width: 1.8; }
+
+        .icon-btn:hover                { border-color: var(--green-mid); color: var(--green-dark); background: var(--green-faint, #f0faf3); }
+        .icon-btn.btn-archive:hover    { border-color: #D97706; color: #92400E; background: #FFFBEB; }
+        .icon-btn.btn-restore:hover    { border-color: var(--green-mid); color: var(--green-dark); background: var(--green-faint, #f0faf3); }
+        .icon-btn.btn-delete:hover     { border-color: #DC2626; color: #991B1B; background: #FEF2F2; }
+
+        /* Tooltip */
+        .icon-btn::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%; transform: translateX(-50%);
+            background: #1C1C1A; color: #fff;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.68rem; font-weight: 400;
+            padding: 4px 8px; border-radius: 4px;
+            white-space: nowrap; pointer-events: none;
+            opacity: 0; transition: opacity 0.15s;
+        }
+        .icon-btn:hover::after { opacity: 1; }
+
+        tr.archived-row td { opacity: 0.5; }
+        tr.archived-row:hover td { opacity: 0.8; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="page">
+    <div th:replace="~{fragments/layout :: adminSidebar}"></div>
+    <div class="main">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;">
+            <h1 class="page-title" style="margin-bottom:0;">Book Catalog</h1>
+            <a href="/admin/books/new" class="btn btn-primary">+ Add Book</a>
+        </div>
+
+        <div th:if="${errorMessage}"   class="toast toast-error"   th:text="${errorMessage}"></div>
+        <div th:if="${successMessage}" class="toast toast-success" th:text="${successMessage}"></div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Cover</th><th>Title</th><th>Author</th><th>Category</th>
+                    <th>Price</th><th>Stock</th><th>Rating</th><th>Status</th><th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books}"
+                    th:classappend="${book.archived} ? 'archived-row'">
+
+                    <!-- Cover -->
+                    <td>
+                        <img th:if="${book.hasCoverImage()}"
+                             th:src="${book.coverImageUrl}" th:alt="${book.title}"
+                             style="width:48px;height:62px;object-fit:cover;border-radius:4px;display:block;"/>
+                        <div th:if="${!book.hasCoverImage()}" class="cover-preview"
+                             th:style="'background:' + ${book.coverColor}">
+                            <span th:style="'color:' + ${book.coverAccent}"
+                                  th:text="${book.title}"></span>
+                        </div>
+                    </td>
+
+                    <td style="font-family:'Cormorant Garamond',serif;font-weight:500;"
+                        th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td><span class="badge badge-user" th:text="${book.category}"></span></td>
+                    <td th:text="'₱' + ${book.price}"></td>
+                    <td th:text="${book.stockQuantity}"
+                        th:style="${book.stockQuantity == 0} ? 'color:#DC2626;font-weight:600;' : ''"></td>
+                    <td>
+                        <span th:text="${book.rating} + '/5'"
+                              style="font-size:.8rem;color:var(--ink-mid);"></span>
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        <span th:if="${book.archived}"  class="badge" style="background:#F3F4F6;color:#6B7280;">Archived</span>
+                        <span th:if="${!book.archived and book.stockQuantity == 0}" class="badge" style="background:#FEF3C7;color:#92400E;">Out of Stock</span>
+                        <span th:if="${!book.archived and book.stockQuantity > 0}"  class="badge badge-delivered">Active</span>
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+                        <div class="actions-cell">
+
+                            <!-- Edit — always available -->
+                            <a th:href="@{/admin/books/{id}/edit(id=${book.id})}"
+                               class="icon-btn" data-tip="Edit">
+                                <!-- Pencil icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 7.125L18 8.625"/>
+                                </svg>
+                            </a>
+
+                            <!-- Archive / Restore -->
+                            <form th:action="@{/admin/books/{id}/archive(id=${book.id})}" method="post" style="margin:0;">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                <!-- Archive icon (box with arrow down) -->
+                                <button th:if="${!book.archived}" type="submit"
+                                        class="icon-btn btn-archive" data-tip="Archive">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
+                                    </svg>
+                                </button>
+                                <!-- Restore icon (arrow up from box) -->
+                                <button th:if="${book.archived}" type="submit"
+                                        class="icon-btn btn-restore" data-tip="Restore">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 8.25H7.5a2.25 2.25 0 00-2.25 2.25v9a2.25 2.25 0 002.25 2.25h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25H15M9 12l3 3m0 0l3-3m-3 3V2.25"/>
+                                    </svg>
+                                </button>
+                            </form>
+
+                            <!-- Delete -->
+                            <form th:action="@{/admin/books/{id}/delete(id=${book.id})}" method="post" style="margin:0;"
+                                  onsubmit="return confirm('Permanently delete this book? This cannot be undone.')">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                <button type="submit" class="icon-btn btn-delete" data-tip="Delete">
+                                    <!-- Trash icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                                    </svg>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div th:if="${totalPages > 1}" class="pagination" style="margin-top:1.2rem;">
+            <!-- Prev -->
+            <a th:if="${currentPage > 0}"
+               th:href="@{/admin/books(page=${currentPage - 1})}"
+               class="page-btn">&#8592;</a>
+            <span th:if="${currentPage == 0}" class="page-btn page-btn-disabled">&#8592;</span>
+
+            <!-- Page numbers -->
+            <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                <a th:if="${i != currentPage}"
+                   th:href="@{/admin/books(page=${i})}"
+                   th:text="${i + 1}"
+                   class="page-btn"></a>
+                <span th:if="${i == currentPage}"
+                      th:text="${i + 1}"
+                      class="page-btn page-btn-active"></span>
+            </th:block>
+
+            <!-- Next -->
+            <a th:if="${currentPage < totalPages - 1}"
+               th:href="@{/admin/books(page=${currentPage + 1})}"
+               class="page-btn">&#8594;</a>
+            <span th:if="${currentPage >= totalPages - 1}" class="page-btn page-btn-disabled">&#8594;</span>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- ── NAVBAR fragment ──────────────────────────────────────── -->
+<nav th:fragment="navbar" style="background:#1B4332;height:60px;display:flex;align-items:center;padding:0 2rem;gap:2rem;position:sticky;top:0;z-index:100;">
+  <a href="/catalog" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:#F7F2E9;text-decoration:none;letter-spacing:.04em;white-space:nowrap;">
+    Bound &amp; Co.<sup style="font-size:.5rem;font-style:normal;letter-spacing:.15em;text-transform:uppercase;opacity:.7;vertical-align:super;">™</sup>
+  </a>
+  <div style="width:1px;height:20px;background:rgba(255,255,255,.15);"></div>
+  <div style="display:flex;gap:1.6rem;flex:1;justify-content:center;">
+    <a href="/catalog" style="color:rgba(247,242,233,.75);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;">Catalog</a>
+    <a href="/orders" sec:authorize="isAuthenticated()" style="color:rgba(247,242,233,.75);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;">My Orders</a>
+    <a href="/admin/dashboard" sec:authorize="hasRole('ADMIN')" style="color:#A8D5BA;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;">Admin</a>
+  </div>
+  <div style="display:flex;gap:1rem;align-items:center;">
+    <a href="/cart" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#F7F2E9;padding:7px 16px;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;">
+      Cart
+    </a>
+    <a th:if="${#authorization.expression('!isAuthenticated()')}" href="/auth/login"
+       style="color:rgba(247,242,233,.7);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;">Sign In</a>
+    <form th:if="${#authorization.expression('isAuthenticated()')}" th:action="@{/auth/logout}" method="post" style="margin:0;">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <button type="submit" style="background:none;border:none;color:rgba(247,242,233,.7);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;">Sign Out</button>
+    </form>
+  </div>
+</nav>
+
+<!-- ── ADMIN SIDEBAR fragment ────────────────────────────────── -->
+<aside th:fragment="adminSidebar" style="width:220px;min-height:calc(100vh - 60px);background:#F7F2E9;border-right:1px solid #DDD4C0;padding:1.5rem 0;flex-shrink:0;">
+  <p style="font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#888880;padding:0 1.4rem;margin-bottom:.8rem;">Overview</p>
+  <a href="/admin/dashboard" style="display:block;padding:.6rem 1.4rem;font-size:.82rem;color:#2D6A4F;font-weight:500;text-decoration:none;border-left:3px solid transparent;" onmouseover="this.style.background='#EDE4D0'" onmouseout="this.style.background='transparent'">Dashboard</a>
+  <p style="font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#888880;padding:0 1.4rem;margin:.8rem 0 .4rem;">Catalog</p>
+  <a href="/admin/books" style="display:block;padding:.6rem 1.4rem;font-size:.82rem;color:#4A4A45;text-decoration:none;" onmouseover="this.style.background='#EDE4D0'" onmouseout="this.style.background='transparent'">All Books</a>
+  <a href="/admin/books/new" style="display:block;padding:.6rem 1.4rem;font-size:.82rem;color:#4A4A45;text-decoration:none;" onmouseover="this.style.background='#EDE4D0'" onmouseout="this.style.background='transparent'">Add Book</a>
+  <p style="font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#888880;padding:0 1.4rem;margin:.8rem 0 .4rem;">Orders</p>
+  <a href="/admin/orders" style="display:block;padding:.6rem 1.4rem;font-size:.82rem;color:#4A4A45;text-decoration:none;" onmouseover="this.style.background='#EDE4D0'" onmouseout="this.style.background='transparent'">All Orders</a>
+  <p style="font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#888880;padding:0 1.4rem;margin:.8rem 0 .4rem;">Users</p>
+  <a href="/admin/users" style="display:block;padding:.6rem 1.4rem;font-size:.82rem;color:#4A4A45;text-decoration:none;" onmouseover="this.style.background='#EDE4D0'" onmouseout="this.style.background='transparent'">All Users</a>
+  <div style="margin-top:2rem;padding:0 1.4rem;border-top:1px solid #DDD4C0;padding-top:1rem;">
+    <a href="/catalog" style="display:block;font-size:.75rem;color:#888880;text-decoration:none;">← Back to Store</a>
+  </div>
+</aside>
+
+</body>
+</html>

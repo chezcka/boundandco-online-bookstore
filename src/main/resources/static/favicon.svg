@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Dark green background circle -->
+  <rect width="64" height="64" rx="10" fill="#1B4332"/>
+
+  <!-- Book body (white pages) -->
+  <rect x="18" y="12" width="32" height="40" rx="2" fill="#F5F0E8"/>
+
+  <!-- Book spine (dark green) -->
+  <rect x="14" y="12" width="8" height="40" rx="2" fill="#2D6A4F"/>
+
+  <!-- Page lines -->
+  <line x1="24" y1="22" x2="44" y2="22" stroke="#D4C9B4" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="24" y1="28" x2="44" y2="28" stroke="#D4C9B4" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="24" y1="34" x2="44" y2="34" stroke="#D4C9B4" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="24" y1="40" x2="38" y2="40" stroke="#D4C9B4" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Bookmark ribbon -->
+  <polygon points="38,12 46,12 46,28 42,24 38,28" fill="#A8D5BA"/>
+</svg>

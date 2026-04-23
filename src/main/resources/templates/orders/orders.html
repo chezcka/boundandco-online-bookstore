@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Orders &mdash; Bound &amp; Co.</title>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/base.css}"/>
+    <link rel="stylesheet" th:href="@{/css/orders.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <div class="container">
+        <div class="orders-wrap">
+
+            <h1>Order History</h1>
+
+            <div th:if="${successMessage}"
+                 class="alert alert-success"
+                 th:text="${successMessage}"></div>
+
+            <div th:if="${errorMessage}"
+                 class="alert alert-error"
+                 th:text="${errorMessage}"></div>
+
+            <!-- Empty State -->
+            <div th:if="${#lists.isEmpty(orders)}" class="empty-state">
+                <p>You haven&rsquo;t placed any orders yet.</p>
+                <a href="/catalog" class="btn btn-primary">Browse the Collection</a>
+            </div>
+
+            <!-- Order Cards -->
+            <div th:each="order : ${orders}" class="order-card">
+
+                <div class="order-card-header">
+                    <div class="order-meta">
+                        <div class="order-meta-item">
+                            <label>Order</label>
+                            <span th:text="${order.orderNumber}"></span>
+                        </div>
+
+                        <div class="order-meta-item">
+                            <label>Date</label>
+                            <span th:text="${#temporals.format(order.createdAt, 'MMM dd, yyyy')}"></span>
+                        </div>
+
+                        <div class="order-meta-item">
+                            <label>Total</label>
+                            <span th:text="'₱' + ${order.totalAmount}"></span>
+                        </div>
+                    </div>
+
+                    <span class="badge"
+                          th:text="${order.status}"
+                          th:classappend="
+                ${order.status.name() == 'PROCESSING'} ? ' badge-processing' :
+                (${order.status.name() == 'SHIPPED'}    ? ' badge-shipped'    :
+                (${order.status.name() == 'DELIVERED'} ? ' badge-delivered'  :
+                ' badge-cancelled'))">
+                    </span>
+                </div>
+
+                <div class="order-card-body">
+
+                    <!-- ORDER ITEMS -->
+                    <div th:each="item : ${order.items}" class="order-book-row">
+
+                        <!-- COVER IMAGE (NEW) -->
+                        <div th:if="${item.book.coverImageUrl != null and !#strings.isEmpty(item.book.coverImageUrl)}"
+                             class="order-book-thumb-img">
+                            <img th:src="${item.book.coverImageUrl}"
+                                 th:alt="${item.book.title}"
+                                 style="width:40px;height:55px;object-fit:cover;border-radius:4px;display:block;" />
+                        </div>
+
+                        <!-- FALLBACK COLOR COVER -->
+                        <div th:if="${item.book.coverImageUrl == null or #strings.isEmpty(item.book.coverImageUrl)}"
+                             class="order-book-thumb"
+                             th:style="'background:' + ${item.book.coverColor}">
+                            <span th:style="'color:' + ${item.book.coverAccent}"
+                                  th:text="${item.book.title}"></span>
+                        </div>
+
+                        <!-- TEXT DETAILS -->
+                        <span class="order-book-title" th:text="${item.book.title}"></span>
+                        <span class="order-book-qty" th:text="'x' + ${item.quantity}"></span>
+                        <span class="order-book-price" th:text="'₱' + ${item.unitPrice}"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="order-card-footer">
+                    <span class="order-count"
+                          th:text="${order.items.size()} + ' item' + (${order.items.size()} != 1 ? 's' : '')">
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

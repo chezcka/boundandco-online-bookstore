@@ -1,0 +1,204 @@
+/* ============================================================
+   Bound & Co. — book-detail.css
+   Used by: catalog/book-detail.html
+   ============================================================ */
+
+/* ── Breadcrumb ───────────────────────────────────────────── */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.4rem 0 0;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+.breadcrumb a {
+    color: var(--green);
+    text-decoration: none;
+    transition: color 0.18s;
+}
+
+.breadcrumb a:hover {
+    color: var(--green-dark);
+    text-decoration: underline;
+}
+
+.breadcrumb-sep {
+    color: var(--ink-faint);
+}
+
+/* ── Detail Layout ────────────────────────────────────────── */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    padding: 2rem 0 4rem;
+    align-items: start;
+}
+
+/* ── Cover Panel ──────────────────────────────────────────── */
+.detail-cover-wrap {
+    position: sticky;
+    top: 84px;
+}
+
+.detail-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(27, 67, 50, 0.18);
+    overflow: hidden;
+}
+
+/* Image cover variant — no padding, image fills the box */
+.detail-cover-img {
+    padding: 0;
+}
+
+.detail-cover-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Hidden when image is present — shown via JS onerror */
+.detail-cover-hidden {
+    display: none;
+}
+
+.detail-cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+}
+
+.detail-cover-author {
+    font-size: 0.85rem;
+    font-style: italic;
+    opacity: 0.75;
+    letter-spacing: 0.03em;
+}
+
+/* ── Info Panel ───────────────────────────────────────────── */
+.detail-info {
+    padding-top: 0.5rem;
+}
+
+.detail-category {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.6rem;
+}
+
+.detail-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.detail-author {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.detail-stars {
+    color: #B8952A;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.detail-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--green-dark);
+    margin-bottom: 1.5rem;
+}
+
+/* ── Meta Row ─────────────────────────────────────────────── */
+.detail-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.8rem;
+}
+
+.detail-meta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.detail-meta-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.detail-meta-value {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+/* ── Description ──────────────────────────────────────────── */
+.detail-description h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    margin-bottom: 0.7rem;
+}
+
+.detail-description p {
+    font-size: 0.92rem;
+    color: var(--ink-mid);
+    line-height: 1.75;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .detail-cover-wrap {
+        position: static;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .detail-title {
+        font-size: 1.9rem;
+    }
+}

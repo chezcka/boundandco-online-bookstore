@@ -1,0 +1,408 @@
+/* ============================================================
+   Bound & Co. — base.css
+   Variables, reset, typography, navbar, footer
+   Used by: all pages
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+
+/* ── Reset ────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── CSS Variables ────────────────────────────────────────── */
+:root {
+    --green:          #2D6A4F;
+    --green-dark:     #1B4332;
+    --green-mid:      #40916C;
+    --green-light:    #52B788;
+    --green-pale:     #D8F3DC;
+    --green-faint:    #F0FAF3;
+
+    --beige:          #F7F2E9;
+    --beige-mid:      #EDE4D0;
+    --beige-dark:     #DDD4C0;
+    --beige-deep:     #C8BAA4;
+
+    --ink:            #1C1C1A;
+    --ink-mid:        #4A4A45;
+    --ink-muted:      #888880;
+    --ink-faint:      #B8B5AE;
+
+    --white:          #FFFFFF;
+    --border:         #DDD4C0;
+    --border-light:   #EDE4D0;
+
+    --shadow-sm:      0 1px 4px rgba(27, 67, 50, 0.06);
+    --shadow-md:      0 4px 16px rgba(27, 67, 50, 0.10);
+    --shadow-lg:      0 8px 32px rgba(27, 67, 50, 0.13);
+
+    --radius-sm:      4px;
+    --radius-md:      8px;
+    --radius-lg:      12px;
+    --radius-xl:      20px;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Jost', sans-serif;
+    background: var(--beige);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--green-dark);
+    line-height: 1.2;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.container-sm {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+    background: var(--green-dark);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    gap: 0;
+}
+
+.navbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-style: italic;
+    color: var(--beige);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.navbar-brand:hover {
+    text-decoration: none;
+    color: var(--beige);
+}
+
+.navbar-brand sup {
+    font-size: 0.48rem;
+    font-style: normal;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+.navbar-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0 1.5rem;
+    flex-shrink: 0;
+}
+
+.navbar-nav {
+    display: flex;
+    gap: 1.8rem;
+    flex: 1;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-nav a {
+    color: rgba(247, 242, 233, 0.72);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.navbar-nav a:hover,
+.navbar-nav a.active {
+    color: var(--beige);
+    text-decoration: none;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.navbar-actions a:not(.cart-btn) {
+    color: rgba(247, 242, 233, 0.72);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.navbar-actions a:not(.cart-btn):hover {
+    color: var(--beige);
+    text-decoration: none;
+}
+
+.navbar-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(247, 242, 233, 0.72);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    padding: 0;
+}
+
+.navbar-actions button:hover {
+    color: var(--beige);
+}
+
+/* ── Cart Button ──────────────────────────────────────────── */
+.cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-xl);
+    padding: 0;
+    overflow: hidden;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    color: var(--beige);
+    cursor: pointer;
+}
+
+.cart-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+    text-decoration: none;
+    color: var(--beige);
+}
+
+.cart-btn-label {
+    padding: 7px 12px 7px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--beige);
+    line-height: 1;
+}
+
+.cart-badge {
+    background: var(--green-light);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    margin: 5px 6px 5px 0;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+/* ── Shared: Buttons ──────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.18s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--green-dark);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--green);
+    color: var(--green);
+}
+
+.btn-outline:hover {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--ink-mid);
+}
+
+.btn-ghost:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1.5px solid #DC2626;
+    color: #DC2626;
+}
+
+.btn-danger:hover {
+    background: #DC2626;
+    color: var(--white);
+}
+
+.btn-lg  { padding: 13px 32px; font-size: 0.85rem; }
+.btn-sm  { padding: 6px 14px; font-size: 0.7rem; }
+.btn-full { width: 100%; }
+
+/* ── Shared: Alerts ───────────────────────────────────────── */
+.alert {
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+    border-left: 3px solid;
+}
+
+.alert-success {
+    background: var(--green-faint);
+    color: var(--green-dark);
+    border-color: var(--green-mid);
+}
+
+.alert-error {
+    background: #FEF2F2;
+    color: #991B1B;
+    border-color: #F87171;
+}
+
+/* ── Shared: Badges ───────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.badge-processing { background: #FEF3C7; color: #92400E; }
+.badge-shipped    { background: #DBEAFE; color: #1E40AF; }
+.badge-delivered  { background: var(--green-pale); color: var(--green-dark); }
+.badge-cancelled  { background: #FEE2E2; color: #991B1B; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer {
+    background: var(--green-dark);
+    color: rgba(247, 242, 233, 0.65);
+    padding: 2rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--beige);
+    margin-bottom: 0.4rem;
+}
+
+.footer p {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .navbar-nav { display: none; }
+}

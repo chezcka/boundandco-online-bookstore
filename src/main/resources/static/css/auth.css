@@ -1,0 +1,140 @@
+/* ============================================================
+   Bound & Co. — auth.css
+   Used by: login.html, register.html
+   ============================================================ */
+
+.auth-wrap {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--beige);
+}
+
+.auth-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.4rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--green-dark);
+    text-align: center;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.04em;
+}
+
+.auth-brand sup {
+    font-size: 0.5rem;
+    font-style: normal;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    vertical-align: super;
+}
+
+.auth-tabs {
+    display: flex;
+    background: var(--beige);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    margin-bottom: 1.8rem;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 9px;
+    text-align: center;
+    border-radius: calc(var(--radius-sm) - 1px);
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: all 0.18s;
+}
+
+.auth-tab.active {
+    background: var(--white);
+    color: var(--green-dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.auth-tab:hover:not(.active) {
+    color: var(--green);
+    text-decoration: none;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--beige);
+    outline: none;
+    transition: border-color 0.18s, background 0.18s;
+}
+
+.form-control:focus {
+    border-color: var(--green);
+    background: var(--white);
+}
+
+.form-control::placeholder {
+    color: var(--ink-faint);
+}
+
+.form-error {
+    color: #DC2626;
+    font-size: 0.72rem;
+    margin-top: 4px;
+    display: block;
+}
+
+.auth-divider {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin: 1rem 0;
+    position: relative;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background: var(--border);
+}
+
+.auth-divider::before { left: 0; }
+.auth-divider::after  { right: 0; }

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Dashboard — Admin — Bound &amp; Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="page">
+    <div th:replace="~{fragments/layout :: adminSidebar}"></div>
+    <div class="main">
+        <h1 class="page-title">Dashboard</h1>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+            <div class="stat">
+                <div class="stat-num" th:text="${totalBooks}">0</div>
+                <div class="stat-label">Total Books</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" th:text="${totalOrders}">0</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" th:text="${totalUsers}">0</div>
+                <div class="stat-label">Registered Users</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" th:text="'₱' + ${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 2, 'POINT')}">₱0</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <!-- Order Status Breakdown -->
+        <div class="section-card" style="margin-bottom:1.4rem;">
+            <div class="section-card-head"><h3>Order Status Breakdown</h3></div>
+            <div class="section-card-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;">
+                <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#92400E;" th:text="${processingCount}">0</div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#888880;">Processing</div></div>
+                <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#1E40AF;" th:text="${shippedCount}">0</div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#888880;">Shipped</div></div>
+                <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#1B4332;" th:text="${deliveredCount}">0</div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#888880;">Delivered</div></div>
+                <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#991B1B;" th:text="${cancelledCount}">0</div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#888880;">Cancelled</div></div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="section-card">
+            <div class="section-card-head">
+                <h3>Recent Orders</h3>
+                <a href="/admin/orders" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <table>
+                <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="order : ${recentOrders}">
+                    <td th:text="${order.orderNumber}"></td>
+                    <td th:text="${order.user.fullName}"></td>
+                    <td th:text="${#temporals.format(order.createdAt,'MMM dd, yyyy')}"></td>
+                    <td th:text="'₱' + ${order.totalAmount}"></td>
+                    <td>
+              <span class="badge"
+                    th:text="${order.status}"
+                    th:classappend="${order.status.name() == 'PROCESSING'} ? 'badge-processing' : (${order.status.name() == 'SHIPPED'} ? 'badge-shipped' : (${order.status.name() == 'DELIVERED'} ? 'badge-delivered' : 'badge-cancelled'))">
+              </span>
+                    </td>
+                    <td><a th:href="@{/admin/orders/{id}(id=${order.id})}" class="btn btn-outline btn-sm">View</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

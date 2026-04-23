@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Catalog &mdash; Bound &amp; Co.</title>
+    <link rel="icon" type="image/x-icon"  th:href="@{/favicon.ico}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/base.css}"/>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <section class="hero">
+        <p class="hero-eyebrow">Est. 2024 &nbsp;&middot;&nbsp; Curated Reads</p>
+        <h1>Stories worth being <em>bound to</em></h1>
+        <p class="hero-sub">Thousands of titles, hand-picked for every curious reader</p>
+        <form th:action="@{/catalog}" method="get" class="search-bar">
+            <input type="text" name="query" th:value="${query}"
+                   placeholder="Search by title, author, or genre&hellip;"/>
+            <input type="hidden" name="category" th:value="${selectedCategory}"/>
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <div class="container">
+        <!-- Filter bar — search input + genre dropdown -->
+        <div class="filter-bar">
+            <form th:action="@{/catalog}" method="get" class="filter-form">
+                <div class="filter-group">
+                    <label class="filter-label">Genre</label>
+                    <select name="category" class="filter-select"
+                            onchange="this.form.submit()">
+
+                        <option value="All" th:selected="${selectedCategory == 'All'}">All Genres</option>
+                        <option value="Fiction" th:selected="${selectedCategory == 'Fiction'}">Fiction</option>
+                        <option value="Non-Fiction" th:selected="${selectedCategory == 'Non-Fiction'}">Non-Fiction</option>
+                        <option value="Science" th:selected="${selectedCategory == 'Science'}">Science</option>
+                        <option value="History" th:selected="${selectedCategory == 'History'}">History</option>
+                        <option value="Self-Help" th:selected="${selectedCategory == 'Self-Help'}">Self-Help</option>
+                        <option value="Biography" th:selected="${selectedCategory == 'Biography'}">Biography</option>
+                        <option value="Mystery" th:selected="${selectedCategory == 'Mystery'}">Mystery</option>
+                        <option value="Fantasy" th:selected="${selectedCategory == 'Fantasy'}">Fantasy</option>
+                        <option value="Romance" th:selected="${selectedCategory == 'Romance'}">Romance</option>
+                        <option value="Thriller" th:selected="${selectedCategory == 'Thriller'}">Thriller</option>
+                        <option value="Science Fiction" th:selected="${selectedCategory == 'Science Fiction'}">Science Fiction</option>
+                        <option value="Horror" th:selected="${selectedCategory == 'Horror'}">Horror</option>
+                        <option value="Children" th:selected="${selectedCategory == 'Children'}">Children</option>
+                        <option value="Young Adult" th:selected="${selectedCategory == 'Young Adult'}">Young Adult</option>
+                        <option value="Philosophy" th:selected="${selectedCategory == 'Philosophy'}">Philosophy</option>
+                        <option value="Business" th:selected="${selectedCategory == 'Business'}">Business</option>
+                        <option value="Psychology" th:selected="${selectedCategory == 'Psychology'}">Psychology</option>
+                        <option value="Travel" th:selected="${selectedCategory == 'Travel'}">Travel</option>
+                        <option value="Art" th:selected="${selectedCategory == 'Art'}">Art</option>
+                        <option value="Poetry" th:selected="${selectedCategory == 'Poetry'}">Poetry</option>
+                    </select>
+                </div>
+                <input type="hidden" name="query" th:value="${query}"/>
+            </form>
+
+            <div class="filter-result-count">
+                <span th:text="${books.size()} + ' book' + (${books.size()} != 1 ? 's' : '')
+                    + (${selectedCategory != 'All'} ? ' in ' + ${selectedCategory} : '')"></span>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2>Featured Collection</h2>
+        </div>
+
+        <div th:if="${#lists.isEmpty(books)}" class="empty-state">
+            <p>No books found for your search.</p>
+            <a href="/catalog" class="btn btn-outline">Clear Search</a>
+        </div>
+
+        <div class="book-grid" th:if="${!#lists.isEmpty(books)}">
+            <div th:each="book : ${books}"
+                 th:classappend="${book.stockQuantity <= 0} ? ' out-of-stock'"
+                 class="book-card"
+                 th:data-id="${book.id}"
+                 th:data-title="${book.title}"
+                 th:data-author="${book.author}"
+                 th:data-price="${book.price}"
+                 th:data-category="${book.category}"
+                 th:data-rating="${book.rating}"
+                 th:data-stock="${book.stockQuantity}"
+                 th:data-description="${book.description}"
+                 th:data-cover-color="${book.coverColor}"
+                 th:data-cover-accent="${book.coverAccent}"
+                 th:data-cover-image="${book.coverImageUrl}"
+                 onclick="openModal(this)">
+                <!-- Cover: URL image OR color fallback -->
+                <div th:if="${book.hasCoverImage()}" class="book-cover book-cover-img">
+                    <img th:src="${book.coverImageUrl}"
+                         th:alt="${book.title}"
+                         class="book-card-img"
+                         style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"
+                         onerror="this.closest('.book-cover').classList.add('img-failed');this.style.display='none';"/>
+                </div>
+                <div th:if="${!book.hasCoverImage()}"
+                     class="book-cover"
+                     th:style="'background:' + ${book.coverColor}">
+                    <div class="book-cover-title"
+                         th:style="'color:' + ${book.coverAccent}"
+                         th:text="${book.title}"></div>
+                    <div class="book-cover-author"
+                         th:style="'color:' + ${book.coverAccent}"
+                         th:text="${book.author}"></div>
+                </div>
+                <div class="book-body">
+                    <div class="book-category" th:text="${book.category}"></div>
+                    <div class="book-title"    th:text="${book.title}"></div>
+                    <div class="book-author"   th:text="${book.author}"></div>
+                    <div class="book-stars" th:attr="data-rating=${book.rating}"><span class="stars"></span></div>
+                    <div class="book-footer">
+                        <span class="book-price" th:text="'&#8369;' + ${book.price}"></span>
+
+                        <!-- Out of stock — no add button -->
+                        <span th:if="${book.stockQuantity <= 0}"
+                              class="out-of-stock-badge">Out of Stock</span>
+
+                        <!-- In stock + authenticated -->
+                        <button th:if="${book.stockQuantity > 0 and #authorization.expression('isAuthenticated()')}"
+                                class="add-to-cart-btn"
+                                th:data-book-id="${book.id}"
+                                th:data-csrf="${_csrf.token}"
+                                th:data-csrf-header="${_csrf.headerName}"
+                                title="Add to cart"
+                                onclick="event.stopPropagation(); addToCartAjax(this)">+</button>
+
+                        <!-- In stock + guest -->
+                        <button th:if="${book.stockQuantity > 0 and #authorization.expression('!isAuthenticated()')}"
+                                class="add-to-cart-btn"
+                                title="Sign in to add to cart"
+                                onclick="event.stopPropagation(); window.location.href='/auth/login'">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Pagination -->
+        <div th:if="${totalPages > 1}" class="pagination">
+            <!-- Prev -->
+            <a th:if="${currentPage > 0}"
+               th:href="@{/catalog(query=${query}, category=${selectedCategory}, page=${currentPage - 1})}"
+               class="page-btn">&#8592;</a>
+            <span th:if="${currentPage == 0}" class="page-btn page-btn-disabled">&#8592;</span>
+
+            <!-- Page numbers -->
+            <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                <a th:if="${i != currentPage}"
+                   th:href="@{/catalog(query=${query}, category=${selectedCategory}, page=${i})}"
+                   th:text="${i + 1}"
+                   class="page-btn"></a>
+                <span th:if="${i == currentPage}"
+                      th:text="${i + 1}"
+                      class="page-btn page-btn-active"></span>
+            </th:block>
+
+            <!-- Next -->
+            <a th:if="${currentPage < totalPages - 1}"
+               th:href="@{/catalog(query=${query}, category=${selectedCategory}, page=${currentPage + 1})}"
+               class="page-btn">&#8594;</a>
+            <span th:if="${currentPage >= totalPages - 1}" class="page-btn page-btn-disabled">&#8594;</span>
+        </div>
+
+    </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     MODAL — centered card, single scrollable column
+     ═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="bookModal" onclick="closeModalOnOverlay(event)">
+    <div class="modal">
+
+        <!-- Close -->
+        <button class="modal-close" onclick="closeModal()" title="Close">&times;</button>
+
+        <!-- Cover centered: image or color fallback -->
+        <div class="modal-cover-wrap">
+            <div class="modal-cover" id="modalCover">
+                <img id="modalCoverImg"
+                     alt="Book cover"
+                     style="display:none;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:8px;"
+                     onerror="this.style.display='none';document.getElementById('modalCoverText').style.display='block';"/>
+                <div id="modalCoverText">
+                    <div class="modal-cover-title"  id="modalCoverTitle"></div>
+                    <div class="modal-cover-author" id="modalCoverAuthor"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category badge + title + author -->
+        <span class="modal-category" id="modalCategory"></span>
+        <h2  class="modal-title"     id="modalTitle"></h2>
+        <p   class="modal-author"    id="modalAuthor"></p>
+
+        <!-- Stars + price -->
+        <div class="modal-stars" id="modalStars"></div>
+        <div class="modal-price" id="modalPrice"></div>
+
+        <hr class="modal-divider"/>
+
+        <!-- Description -->
+        <p class="modal-desc-label">About this Book</p>
+        <p class="modal-desc-text" id="modalDescription"></p>
+
+        <!-- CTA — swapped by JS based on stock -->
+        <div class="modal-cta">
+
+            <!-- Out of stock (shown by JS when stock = 0) -->
+            <div id="modalOutOfStock" style="display:none;">
+                <div class="btn btn-full btn-lg"
+                     style="background:#FEF3C7;color:#92400E;border:1.5px solid #FDE68A;
+                            cursor:default;display:flex;align-items:center;justify-content:center;
+                            font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;
+                            letter-spacing:0.09em;text-transform:uppercase;padding:13px 32px;">
+                    Out of Stock
+                </div>
+            </div>
+
+            <!-- Add to Cart (authenticated, in stock) -->
+            <div id="modalCartAuth" sec:authorize="isAuthenticated()" style="display:none;">
+                <form id="modalCartForm" method="post">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}"/>
+                    <button type="submit" class="btn btn-primary btn-full btn-lg">
+                        Add to Cart
+                    </button>
+                </form>
+            </div>
+
+            <!-- Sign in prompt (guest, in stock) -->
+            <div id="modalSignIn" sec:authorize="!isAuthenticated()" style="display:none;">
+                <a href="/auth/login" class="btn btn-primary btn-full btn-lg"
+                   style="display:flex;justify-content:center;">
+                    Sign In to Add to Cart
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script>
+    function openModal(card) {
+        const d     = card.dataset;
+        const coverImg  = document.getElementById("modalCoverImg");
+        const coverText = document.getElementById("modalCoverText");
+        const coverBox  = document.getElementById("modalCover");
+
+        if (d.coverImage && d.coverImage !== "null" && d.coverImage.trim() !== "") {
+            coverImg.src            = d.coverImage;
+            coverImg.style.display  = "block";
+            coverText.style.display = "none";
+            coverBox.style.background = "transparent";
+            coverBox.style.boxShadow  = "none";
+            coverBox.style.padding    = "0";
+            coverBox.style.overflow   = "hidden";
+        } else {
+            coverImg.style.display  = "none";
+            coverText.style.display = "block";
+            coverBox.style.background = d.coverColor;
+            coverBox.style.padding    = "1rem";
+            coverBox.style.overflow   = "";
+            document.getElementById("modalCoverTitle").style.color  = d.coverAccent;
+            document.getElementById("modalCoverAuthor").style.color = d.coverAccent;
+            document.getElementById("modalCoverTitle").textContent  = d.title;
+            document.getElementById("modalCoverAuthor").textContent = d.author;
+        }
+        // Dynamic stars from numeric rating
+        document.getElementById("modalStars").innerHTML = renderStars(parseFloat(d.rating) || 0, false);
+
+        document.getElementById("modalCategory").textContent        = d.category;
+        document.getElementById("modalTitle").textContent           = d.title;
+        document.getElementById("modalAuthor").textContent          = "by " + d.author;
+        document.getElementById("modalPrice").textContent           = "\u20B1" + parseFloat(d.price).toFixed(2);
+        const descEl  = document.getElementById("modalDescription");
+        const hasDesc = d.description && d.description.trim() !== "" && d.description !== "null";
+        descEl.textContent     = hasDesc ? d.description : "No description available for this title.";
+        descEl.style.fontStyle = hasDesc ? "normal" : "italic";
+        descEl.style.color     = hasDesc ? "var(--ink-mid)" : "var(--ink-muted)";
+
+        // Show correct CTA based on stock
+        const stock       = parseInt(d.stock) || 0;
+        const outOfStock  = document.getElementById("modalOutOfStock");
+        const cartAuth    = document.getElementById("modalCartAuth");
+        const signIn      = document.getElementById("modalSignIn");
+
+        if (stock <= 0) {
+            if (outOfStock) outOfStock.style.display = "block";
+            if (cartAuth)   cartAuth.style.display   = "none";
+            if (signIn)     signIn.style.display      = "none";
+        } else {
+            if (outOfStock) outOfStock.style.display = "none";
+            if (cartAuth) {
+                cartAuth.style.display = "block";
+                document.getElementById("modalCartForm").action = "/cart/add/" + d.id;
+            }
+            if (signIn) signIn.style.display = "block";
+        }
+
+        const modal = document.getElementById("bookModal");
+        modal.classList.add("open");
+        modal.querySelector(".modal").scrollTop = 0;
+        document.body.style.overflow = "hidden";
+    }
+
+    /**
+     * Converts a numeric rating (0–5, 0.5 steps) to filled/half/empty star HTML.
+     * Uses Unicode: ★ filled, ½★ half (via CSS), ☆ empty
+     */
+    /**
+     * Renders star HTML from a numeric rating (0–5, 0.5 steps).
+     * @param rating  numeric value
+     * @param showNumeric  true = append "4.5" label, false = stars only
+     */
+    function renderStars(rating, showNumeric = true) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+            if (rating >= i)
+                html += '<span class="star star-full">★</span>';
+            else if (rating >= i - 0.5)
+                html += '<span class="star star-half">★</span>';
+            else
+                html += '<span class="star star-empty">☆</span>';
+        }
+        if (showNumeric) {
+            html += '<span class="star-value">' + rating.toFixed(1) + '</span>';
+        }
+        return html;
+    }
+
+    /**
+     * Adds a book to the cart via fetch — no page reload.
+     * Updates the navbar badge count on success.
+     */
+    function addToCartAjax(btn) {
+        const bookId     = btn.dataset.bookId;
+        const csrf       = btn.dataset.csrf;
+        const csrfHeader = btn.dataset.csrfHeader;
+
+        // Visual feedback — briefly disable button
+        btn.disabled  = true;
+        btn.textContent = "✓";
+        btn.style.background = "var(--green-dark)";
+        btn.style.color      = "#fff";
+
+        fetch("/cart/add/" + bookId, {
+            method:  "POST",
+            headers: { [csrfHeader]: csrf }
+        })
+        .then(res => {
+            if (res.ok || res.redirected) {
+                // Update badge count
+                return fetch("/cart/count");
+            }
+            throw new Error("Add to cart failed");
+        })
+        .then(res => res.json())
+        .then(data => {
+            const badge = document.querySelector(".cart-badge");
+            if (badge) badge.textContent = data.count;
+        })
+        .catch(() => {
+            // Fallback: full page submit if fetch fails
+            btn.closest("form") && btn.closest("form").submit();
+        })
+        .finally(() => {
+            setTimeout(() => {
+                btn.disabled        = false;
+                btn.textContent     = "+";
+                btn.style.background = "";
+                btn.style.color      = "";
+            }, 900);
+        });
+    }
+
+    function closeModal() {
+        document.getElementById("bookModal").classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    function closeModalOnOverlay(e) {
+        if (e.target.id === "bookModal") closeModal();
+    }
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeModal();
+    });
+
+    // Render stars on all book cards on page load
+    document.querySelectorAll('.book-stars[data-rating]').forEach(el => {
+        el.querySelector('.stars').innerHTML = renderStars(parseFloat(el.dataset.rating) || 0);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,630 @@
+/* ============================================================
+   Bound & Co. — catalog.css
+   Used by: catalog/index.html
+   ============================================================ */
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero {
+    background: var(--green-dark);
+    padding: 4.5rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(64, 145, 108, 0.25) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(82, 183, 136, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(168, 213, 186, 0.85);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.4rem;
+    font-weight: 400;
+    color: var(--beige);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    position: relative;
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: #A8D5BA;
+}
+
+.hero-sub {
+    color: rgba(247, 242, 233, 0.6);
+    font-size: 0.92rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+    position: relative;
+}
+
+/* ── Search Bar ───────────────────────────────────────────── */
+.search-bar {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    background: transparent;
+}
+
+.search-bar input::placeholder {
+    color: var(--ink-faint);
+}
+
+.search-bar button {
+    background: var(--green-mid);
+    color: var(--white);
+    border: none;
+    padding: 14px 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.search-bar button:hover {
+    background: var(--green);
+}
+
+/* ── Filter Chips ─────────────────────────────────────────── */
+/* ── Filter Bar ───────────────────────────────────────────── */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 0 0.6rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.filter-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+.filter-select {
+    padding: 8px 36px 8px 14px;
+    border: 1.5px solid var(--beige-dark);
+    border-radius: var(--radius-sm);
+    background: var(--beige-mid);
+    color: var(--ink-mid);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888880' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    transition: all 0.18s;
+    min-width: 160px;
+}
+
+.filter-select:focus,
+.filter-select:hover {
+    border-color: var(--green);
+    background: var(--beige);
+    color: var(--ink);
+}
+
+.filter-result-count {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+}
+
+/* ── Section Header ───────────────────────────────────────── */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.2rem 0 1rem;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.section-header .count {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+}
+
+/* ── Book Grid ────────────────────────────────────────────── */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 1.3rem;
+    padding-bottom: 3rem;
+}
+
+.book-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.book-cover {
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.book-cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 5px;
+}
+
+.book-cover-author {
+    font-size: 0.68rem;
+    font-style: italic;
+    opacity: 0.72;
+    letter-spacing: 0.03em;
+}
+/* ── Book Cover Image variant ─────────────────────────────── */
+.book-cover-img {
+    padding: 0;
+    overflow: hidden;
+}
+
+.book-cover-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+
+.book-body {
+    padding: 0.95rem 1rem;
+}
+
+.book-category {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 4px;
+}
+
+.book-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+    line-height: 1.3;
+}
+
+.book-author {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.book-stars {
+    color: #B8952A;
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.star-full  { color: #B8952A; }
+.star-half  { color: #B8952A; opacity: 0.5; }
+.star-empty { color: #D4C5A9; }
+.star-value {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+    margin-left: 4px;
+    font-weight: 400;
+}
+
+.book-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.book-price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--green-dark);
+}
+
+.add-to-cart-btn {
+    background: var(--green-dark);
+    color: var(--white);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s;
+    line-height: 1;
+    font-weight: 300;
+    text-decoration: none;
+}
+
+.add-to-cart-btn:hover {
+    background: var(--green-mid);
+    color: var(--white);
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 3.5rem 2rem;
+}
+
+.empty-state p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 1.4rem;
+}
+
+
+/* ── Out of Stock badge ───────────────────────────────────── */
+.out-of-stock-badge {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid #FDE68A;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* ── Out of stock card — subtle visual treatment ──────────── */
+.book-card.out-of-stock {
+    border-color: var(--border-light);
+}
+
+.book-card.out-of-stock .book-cover {
+    filter: grayscale(25%) opacity(0.85);
+}
+
+.book-card.out-of-stock .book-price {
+    color: var(--ink-muted);
+}
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .book-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   Book Detail Modal — single centered column
+   ══════════════════════════════════════════════════════════ */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 30, 22, 0.65);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+/* ── Modal Card ───────────────────────────────────────────── */
+.modal {
+    background: var(--beige);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem 2rem 2.4rem;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.28);
+    animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--beige-dark) transparent;
+}
+
+.modal::-webkit-scrollbar       { width: 4px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: var(--beige-dark); border-radius: 2px; }
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(10px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* ── Close Button ─────────────────────────────────────────── */
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 28px;
+    height: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+}
+
+.modal-close:hover {
+    background: var(--green-dark);
+    color: var(--white);
+    border-color: var(--green-dark);
+}
+
+/* ── Cover — centered ─────────────────────────────────────── */
+.modal-cover-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+}
+
+.modal-cover {
+    width: 140px;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.modal-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    border-radius: var(--radius-md);
+}
+
+.modal-cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.modal-cover-author {
+    font-size: 0.58rem;
+    font-style: italic;
+    opacity: 0.75;
+}
+
+/* ── Text Info ────────────────────────────────────────────── */
+.modal-category {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.3rem;
+}
+
+.modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    line-height: 1.15;
+    margin-bottom: 0.2rem;
+}
+
+.modal-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+}
+
+.modal-stars {
+    font-size: 0.88rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.35rem;
+}
+
+.modal-stars .star-full  { color: #B8952A; }
+.modal-stars .star-half  { color: #B8952A; opacity: 0.5; }
+.modal-stars .star-empty { color: #D4C5A9; }
+.modal-stars .star-value {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+    margin-left: 5px;
+    font-weight: 400;
+}
+
+.modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--green-dark);
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.modal-divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 1rem 0;
+}
+
+/* ── Description ──────────────────────────────────────────── */
+.modal-desc-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    margin-bottom: 0.4rem;
+}
+
+.modal-desc-text {
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    line-height: 1.75;
+}
+
+/* ── CTA Button ───────────────────────────────────────────── */
+.modal-cta {
+    margin-top: 1.4rem;
+}
+
+/* ── Pagination ───────────────────────────────────────────── */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 2rem 0 1rem;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--ink-mid);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.18s;
+    cursor: pointer;
+    user-select: none;
+}
+
+.page-btn:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+    background: var(--beige);
+}
+
+.page-btn-active {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: var(--beige);
+    font-weight: 500;
+    cursor: default;
+}
+
+.page-btn-active:hover {
+    background: var(--green-dark);
+    color: var(--beige);
+}
+
+.page-btn-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
